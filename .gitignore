@@ -5,3 +5,6 @@
 /pubspec.lock
 .vscode/
 .aider*
+
+# Claude Code
+**/.claude/settings.local.json
