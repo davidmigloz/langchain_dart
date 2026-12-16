@@ -29,6 +29,7 @@ The most popular third-party integrations have their own packages (e.g. [langcha
 - Tools:
   * `CalculatorTool`: to calculate math expressions. 
   * `TavilySearchResultsTool`: returns a list of results for a query using the [Tavily](https://tavily.com) search engine.
+  * `ContextSearchResultsTool`: returns source URLs and query-relevant Highlights using [Context.dev](https://context.dev); requires an API key and consumes credits.
   * `TavilyAnswerTool`: returns an answer for a query using the [Tavily](https://tavily.com) search engine.
 - Vector stores:
   * `ObjectBoxVectorStore`: [ObjectBox](https://objectbox.io/) on-device vector database. 
