@@ -37,14 +37,6 @@ extension LLMResultMapper on GenerateResponse {
           : null,
     );
   }
-
-  FinishReason _mapFinishReason(final DoneReason? reason) => switch (reason) {
-    DoneReason.stop => FinishReason.stop,
-    DoneReason.length => FinishReason.length,
-    DoneReason.load => FinishReason.unspecified,
-    DoneReason.unload => FinishReason.unspecified,
-    null => FinishReason.unspecified,
-  };
 }
 
 extension GenerateStreamResultMapper on GenerateStreamEvent {
@@ -52,15 +44,41 @@ extension GenerateStreamResultMapper on GenerateStreamEvent {
     return LLMResult(
       id: id,
       output: response ?? '',
-      finishReason: (done ?? false)
+      finishReason: doneReason != null
+          ? _mapFinishReason(doneReason)
+          : (done ?? false)
           ? FinishReason.stop
           : FinishReason.unspecified,
-      metadata: {'model': model, 'created_at': createdAt, 'done': done},
-      usage: const LanguageModelUsage(),
+      metadata: {
+        'model': model,
+        'created_at': createdAt,
+        'done': done,
+        'total_duration': totalDuration,
+        'load_duration': loadDuration,
+        'prompt_eval_count': promptEvalCount,
+        'prompt_eval_duration': promptEvalDuration,
+        'eval_count': evalCount,
+        'eval_duration': evalDuration,
+      },
+      usage: LanguageModelUsage(
+        promptTokens: promptEvalCount,
+        responseTokens: evalCount,
+        totalTokens: (promptEvalCount != null && evalCount != null)
+            ? promptEvalCount! + evalCount!
+            : null,
+      ),
       streaming: streaming,
     );
   }
 }
+
+FinishReason _mapFinishReason(final DoneReason? reason) => switch (reason) {
+  DoneReason.stop => FinishReason.stop,
+  DoneReason.length => FinishReason.length,
+  DoneReason.load => FinishReason.unspecified,
+  DoneReason.unload => FinishReason.unspecified,
+  null => FinishReason.unspecified,
+};
 
 extension OllamaResponseFormatMapper on OllamaResponseFormat {
   ResponseFormat toFormat() {
