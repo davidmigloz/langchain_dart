@@ -13,7 +13,8 @@ Future<void> main() async {
   final chat = ChatOpenAI(
     apiKey: key,
     baseUrl: 'https://api.greenpt.ai/v1',
-    defaultOptions: const ChatOpenAIOptions(model: 'glm-5.3-flash'),
+    // With API credits, you can also use 'glm-5.4'.
+    defaultOptions: const ChatOpenAIOptions(model: 'deepseek-v4.1-flash-1214'),
   );
   try {
     final answer = await chat.invoke(
