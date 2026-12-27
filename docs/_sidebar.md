@@ -66,6 +66,7 @@
           - [Ollama](/modules/model_io/models/chat_models/integrations/ollama.md)
           - [Mistral AI](/modules/model_io/models/chat_models/integrations/mistralai.md)
           - [OpenRouter](/modules/model_io/models/chat_models/integrations/open_router.md)
+          - [GreenPT](/modules/model_io/models/chat_models/integrations/greenpt.md)
           - [Together AI](/modules/model_io/models/chat_models/integrations/together_ai.md)
           - [Anyscale](/modules/model_io/models/chat_models/integrations/anyscale.md)
           - [Prem App](/modules/model_io/models/chat_models/integrations/prem.md)
