@@ -291,6 +291,16 @@ void main() {
     expect(outbound['reasoning_content'], 'legacy');
   });
 
+  test('falls back to gpt-6.1-terra when no model is set', () {
+    final request = createChatCompletionRequest(
+      [ChatMessage.humanText('hello')],
+      options: null,
+      defaultOptions: const ChatOpenAIOptions(),
+    );
+
+    expect(request.model, 'gpt-6.1-terra');
+  });
+
   test(
     'maps current reasoning, verbosity, tier, and unknown finish values',
     () {

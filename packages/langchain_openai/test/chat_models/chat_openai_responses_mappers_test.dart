@@ -312,6 +312,16 @@ void main() {
         expect(request.model, 'gpt-4o-mini');
       });
 
+      test('should fall back to gpt-6.1-terra when no model is set', () {
+        final request = createResponseRequest(
+          [ChatMessage.humanText('Hello')],
+          options: null,
+          defaultOptions: const ChatOpenAIResponsesOptions(),
+        );
+
+        expect(request.model, 'gpt-6.1-terra');
+      });
+
       test('should override defaults with call options', () {
         final messages = [ChatMessage.humanText('Hello')];
         final request = createResponseRequest(
