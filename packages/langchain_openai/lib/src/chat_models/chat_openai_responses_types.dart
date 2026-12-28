@@ -7,6 +7,7 @@ import 'package:meta/meta.dart';
 /// Options to pass into the OpenAI Responses API Chat Model.
 ///
 /// Available [ChatOpenAIResponsesOptions.model]s:
+/// - `gpt-6.1-terra`
 /// - `gpt-5`
 /// - `gpt-5-mini`
 /// - `gpt-5-nano`

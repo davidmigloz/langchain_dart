@@ -245,7 +245,7 @@ class ChatOpenAI extends BaseChatModel<ChatOpenAIOptions> {
   String get modelType => 'openai-chat';
 
   /// The default model to use unless another is specified.
-  static const defaultModel = 'gpt-5-mini';
+  static const defaultModel = 'gpt-6.1-terra';
 
   @override
   Future<ChatResult> invoke(

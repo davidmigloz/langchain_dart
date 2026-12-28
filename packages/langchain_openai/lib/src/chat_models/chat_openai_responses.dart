@@ -170,7 +170,7 @@ class ChatOpenAIResponses extends BaseChatModel<ChatOpenAIResponsesOptions> {
   String get modelType => 'openai-responses';
 
   /// The default model to use unless another is specified.
-  static const defaultModel = 'gpt-5-mini';
+  static const defaultModel = 'gpt-6.1-terra';
 
   @override
   Future<ChatResult> invoke(
