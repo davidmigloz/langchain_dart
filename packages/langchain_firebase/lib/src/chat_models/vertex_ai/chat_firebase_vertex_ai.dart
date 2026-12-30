@@ -318,15 +318,8 @@ class ChatFirebaseVertexAI extends BaseChatModel<ChatFirebaseVertexAIOptions> {
     final effectiveBackend = backend ?? defaultBackend;
 
     final firebaseAI = switch (effectiveBackend) {
-      // Keep supporting explicitly injected Auth and App Check instances while
-      // Firebase transitions callers to FirebaseAI.agentPlatform().
-      // ignore: deprecated_member_use
-      FirebaseAIBackend.vertexAI => FirebaseAI.vertexAI(
+      FirebaseAIBackend.vertexAI => FirebaseAI.agentPlatform(
         app: app,
-        // ignore: deprecated_member_use
-        appCheck: appCheck,
-        // ignore: deprecated_member_use
-        auth: auth,
         location: location,
       ),
       FirebaseAIBackend.googleAI => FirebaseAI.googleAI(app: app),

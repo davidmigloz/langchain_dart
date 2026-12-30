@@ -134,4 +134,41 @@ void main() {
     expect(response.id, 'call-1');
     expect(response.name, 'weather');
   });
+
+  test('maps tool responses to the user role supported by Gemini', () {
+    final content = <ChatMessage>[
+      ChatMessage.tool(
+        toolCallId: 'call-1',
+        name: 'weather',
+        content: '{"temperature":22}',
+      ),
+    ].toContentList();
+
+    expect(content.single.role, 'user');
+    expect(content.single.parts.single, isA<f.FunctionResponse>());
+  });
+
+  test('batches tool responses into one user content block', () {
+    final content = <ChatMessage>[
+      ChatMessage.tool(
+        toolCallId: 'call-1',
+        name: 'weather',
+        content: '{"temperature":22}',
+      ),
+      ChatMessage.tool(
+        toolCallId: 'call-2',
+        name: 'weather',
+        content: '{"temperature":25}',
+      ),
+    ].toContentList();
+
+    expect(content, hasLength(1));
+    expect(content.single.role, 'user');
+    expect(
+      content.single.parts
+          .whereType<f.FunctionResponse>()
+          .map((response) => response.id),
+      ['call-1', 'call-2'],
+    );
+  });
 }
