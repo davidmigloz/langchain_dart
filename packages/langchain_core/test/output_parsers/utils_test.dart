@@ -16,6 +16,17 @@ void main() {
       expect(result, equals({'name': 'John', 'age': 30}));
     });
 
+    test('should ignore an incomplete escape at the end of a chunk', () {
+      expect(parsePartialJson(r'{"text":"hello\'), equals({'text': 'hello'}));
+    });
+
+    test('should preserve a complete escaped backslash in a chunk', () {
+      expect(
+        parsePartialJson(r'{"text":"hello\\'),
+        equals({'text': r'hello\'}),
+      );
+    });
+
     test('Missing value should return null', () {
       const jsonString = '{"name": "John", "age":';
       final result = parsePartialJson(jsonString);
