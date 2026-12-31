@@ -61,6 +61,10 @@ dynamic parsePartialJson(final String s) {
   // If we're still inside a string at the end of processing,
   // we need to close the string
   if (isInsideString) {
+    // A trailing unpaired backslash would escape the closing quote.
+    if (escaped) {
+      newStr = newStr.substring(0, newStr.length - 1);
+    }
     newStr += '"';
   }
 
